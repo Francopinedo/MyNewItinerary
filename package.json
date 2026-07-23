@@ -12,7 +12,7 @@
   "dependencies": {
     "@react-oauth/google": "^0.11.1",
     "@reduxjs/toolkit": "^1.9.5",
-    "axios": "^1.7.9",
+    "axios": "^1.18.0",
     "better-react-carousel": "^1.1.1",
     "cors": "^2.8.5",
     "hover-carousel": "^1.1.0",

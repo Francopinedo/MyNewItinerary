@@ -6,6 +6,7 @@ import Header from '../components/Header';
 
 
 import { useAuth } from '../authContext.jsx';
+import { DEMO_CITIES } from '../data/demoData';
 
 function Cities() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -43,8 +44,10 @@ function Cities() {
         setFilteredCities(citiesData);
         setIsLoading(false);
       })
-      .catch((error) => {
-        console.error('Error al obtener datos:', error);
+      .catch(() => {
+        dispatch(citiesActions.get_cities());
+        setFilteredCities(DEMO_CITIES);
+        setIsLoading(false);
       });
   }, [dispatch]);
 

@@ -1,17 +1,17 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import { DEMO_CITIES } from "../../data/demoData";
 
 const get_cities = createAsyncThunk("cities/getCities", async () => {
   try {
     const response = await axios.get("http://localhost:3000/api/cities");
-    const cities = response.data; 
-    
     return {
-      cities: cities
+      cities: response.data
     };
-  } catch (error) {
-    console.log(error.message);
-    throw error; 
+  } catch {
+    return {
+      cities: DEMO_CITIES
+    };
   }
 });
  

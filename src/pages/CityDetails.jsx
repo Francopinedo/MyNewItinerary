@@ -4,6 +4,7 @@ import { useDispatch } from "react-redux";
 import citiesActions from '../store/actions/cities';
 import axios from "axios";
 import { useAuth } from '../authContext.jsx';
+import { DEMO_CITIES, DEMO_ITINERARIES } from '../data/demoData';
 function CityDetails() {
   const { id } = useParams();
   const dispatch = useDispatch();
@@ -26,8 +27,10 @@ function CityDetails() {
           fetchItineraries(response.data.itineraries);  // Llamamos la función con los IDs de los itinerarios
         }
       })
-      .catch((error) => {
-        console.error("Error al obtener datos de la ciudad:", error);
+      .catch(() => {
+        const fallbackCity = DEMO_CITIES.find((c) => c._id === id) || DEMO_CITIES[0];
+        setCity(fallbackCity);
+        setItineraries((fallbackCity.itineraries || []).map((itemId) => DEMO_ITINERARIES[itemId]).filter(Boolean));
         setIsLoading(false);
       });
 

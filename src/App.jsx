@@ -2,7 +2,7 @@ import * as React from "react";
 import ReactDOM from "react-dom";
 import {useDispatch, useSelector} from 'react-redux'
 import {
-  BrowserRouter,
+  HashRouter,
   Route,
   Routes,
 } from "react-router-dom";
@@ -22,7 +22,7 @@ function App() {
     //dispatch(userActions.authenticate())
   },[])
   return (
-    <BrowserRouter>
+    <HashRouter>
       <AuthProvider>
       <Routes>
         <Route
@@ -37,7 +37,7 @@ function App() {
         </Route>
       </Routes>
       </AuthProvider>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 

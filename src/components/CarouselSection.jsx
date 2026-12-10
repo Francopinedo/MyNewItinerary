@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { Carousel } from "react-responsive-carousel";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
+import { DEMO_CITIES } from "../data/demoData";
 
 export default function CarouselSection() {
   const [cities, setCities] = useState([]);
@@ -14,8 +15,9 @@ export default function CarouselSection() {
         setCities(response.data);
         setFilteredCities(response.data);
       })
-      .catch((error) => {
-        console.error("Error", error);
+      .catch(() => {
+        setCities(DEMO_CITIES);
+        setFilteredCities(DEMO_CITIES);
       });
   }, []);
 
